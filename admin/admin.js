@@ -89,7 +89,7 @@
     const cerrar = () => fondo.remove();
     fondo.append(caja); document.body.append(fondo);
     build(caja, cerrar);
-    const f = caja.querySelector('input,button'); if (f) setTimeout(() => f.focus(), 30);
+    const f = caja.querySelector('input,button'); if (f) setTimeout(() => { if (!caja.contains(document.activeElement)) f.focus(); }, 30); /* sin quitar el cursor de donde ya se esté escribiendo */
     return cerrar;
   }
   function confirmar(titulo, texto, ok, peligro) {
@@ -150,7 +150,7 @@
         err.textContent = '';
         try { await entrar(email.value, clave.value); clave.value = ''; await abrirPanel(); } catch (x) { err.textContent = mensaje(x); }
       }); } }, email, clave, err, btn)));
-    setTimeout(() => email.focus(), 30);
+    setTimeout(() => { if (!/INPUT/.test(document.activeElement.tagName)) email.focus(); }, 30);
   }
   let pestana = 'usuarios';
   async function abrirPanel() {
@@ -337,19 +337,23 @@
     const men = h('input', { id: 'aj-mensual', type: 'text', inputmode: 'numeric', value: String(cfgApp.precioMensual) });
     const anu = h('input', { id: 'aj-anual', type: 'text', inputmode: 'numeric', value: String(cfgApp.precioAnual) });
     const con = h('input', { id: 'aj-contacto', type: 'text', maxlength: 300, value: cfgApp.contacto || '', placeholder: 'Telegram @usuario · +998 90 123 45 67' });
+    const cha = h('input', { id: 'aj-charla', type: 'text', inputmode: 'url', maxlength: 200, value: cfgApp.charla || '', placeholder: 'https://anor-charla.….workers.dev', autocapitalize: 'none', spellcheck: 'false' });
     const err = h('div', { class: 'adm-err', role: 'alert' });
     const guardar = async (cambios) => {
       const nuevo = Object.assign({ precioMensual: importe(men.value), precioAnual: importe(anu.value), contacto: con.value.trim(), versionMinima: cfgApp.versionMinima || 0 }, cambios || {});
+      const dir = cha.value.trim().toLowerCase().replace(/\/+$/, ''); if (dir) nuevo.charla = dir;
       if (!(nuevo.precioMensual >= 0) || !(nuevo.precioAnual >= 0)) { err.textContent = 'Los precios deben ser números.'; return false; }
+      if (dir && !/^https:\/\/[a-z0-9.-]+$/.test(dir)) { err.textContent = 'La dirección de la llamada con IA debe ser como https://anor-charla.tu-cuenta.workers.dev'; return false; }
       try { await fb.escribir([{ op: 'set', ruta: 'config/app', datos: nuevo }], await token()); cfgApp = nuevo; err.textContent = ''; return true; } catch (x) { err.textContent = mensaje(x); return false; }
     };
     const bGuardar = h('button', { id: 'aj-guardar', class: 'btn', type: 'submit' }, 'Guardar');
     const v = version;
     return h('section', { id: 'ajustes', class: 'vista' },
-      h('h2', null, 'Precios y contacto'),
+      h('h2', null, 'Precios, contacto y llamada con IA'),
       h('p', { class: 'mut' }, 'Se muestran en la app (pantalla de entrada, renovación y «Cuenta y plan») y en la página de descarga. Los cambios se ven al momento, sin sacar otra versión.'),
       h('form', { class: 'form', onsubmit: (ev) => { ev.preventDefault(); ocupado(bGuardar, async () => { if (await guardar()) { toast('Guardado ✓'); pintarPanel(); } }); } },
-        h('label', null, 'Plan mensual (soʻm)', men), h('label', null, 'Plan anual (soʻm)', anu), h('label', null, 'Contacto para comprar o renovar', con), err, bGuardar),
+        h('label', null, 'Plan mensual (soʻm)', men), h('label', null, 'Plan anual (soʻm)', anu), h('label', null, 'Contacto para comprar o renovar', con),
+        h('label', null, 'Llamada con IA: dirección del servidor (opcional)', cha), h('p', { class: 'mut' }, cfgApp.charla ? 'Encendida: tus clientes ven «Charla libre» en Practicar. Para apagarla, borra la dirección y guarda.' : 'Apagada. Al guardar aquí la dirección, tus clientes verán «Charla libre» en Practicar. Cada llamada cuesta un poco de dinero en tu cuenta de Claude: mira el apartado 23 de la guía.'), err, bGuardar),
       h('h2', null, 'Versión de la app'),
       h('div', { class: 'tarjeta' },
         h('div', { class: 'fila' }, h('span', { class: 'mut' }, 'Última publicada'), h('b', null, v ? (v.nombre || v.codigo) + ' · ' + fecha(v.publicada) : 'todavía ninguna')),

@@ -14,6 +14,6 @@
     const d = r.datos;
     const fila = (k, v) => { const f = el('div', 'pub-pl'); f.append(el('span', null, k), el('b', null, som(v))); return f; };
     box.replaceChildren(el('h2', null, 'Planes'), fila('Mensual', d.precioMensual), fila('Anual', d.precioAnual));
-    if (d.contacto) { const p = el('p', 'mut', 'Para comprar o renovar: '); p.append(el('b', null, d.contacto)); box.append(p); }
+    if (d.contacto) { const p = el('p', 'mut', 'Para comprar o renovar: '); const m = /(?:^|\s|[(:,])@([a-z]\w{4,31})(?!\w|\.\w)/i.exec(d.contacto), c = el(m ? 'a' : 'b', null, d.contacto); if (m) { c.href = 'https://t.me/' + m[1]; c.target = '_blank'; c.rel = 'noopener'; } p.append(c); box.append(p); }
   }).catch(() => box.remove());
 })();

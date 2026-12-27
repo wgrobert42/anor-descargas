@@ -2,6 +2,9 @@
 @font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Anor Marcas';font-weight:700;unicode-range:U+2BB-2BC;src:url(fonts/marcas-700.woff2) format('woff2')}
+@font-face{font-family:'Anor Marcas';font-weight:800;unicode-range:U+2BB-2BC;src:url(fonts/marcas-800.woff2) format('woff2')}
+@font-face{font-family:'Anor Marcas';font-weight:900;unicode-range:U+2BB-2BC;src:url(fonts/marcas-900.woff2) format('woff2')}
 :root{
   --bg:#fff;--bg2:#f4f6f7;--card:#fff;--ink:#3c3c3c;--ink2:#777;--line:#e5e5e5;
   --green:#58cc02;--greend:#46a302;--greent:#58a700;--blue:#1cb0f6;--blued:#1899d6;--bluet:#1899d6;
@@ -12,7 +15,7 @@
   --bg:#131f24;--bg2:#0e171b;--card:#1f2c33;--ink:#e8eef1;--ink2:#9db0b9;--line:#2f414a;--greent:#7ddc2e;--bluet:#49c0f8;--redt:#ff7b7b;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:700;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'Anor Marcas',Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:700;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
 h1{font-size:30px;font-weight:900;margin:.2em 0}
 h2{font-size:21px;font-weight:900;margin:1em 0 .4em}
 h3{font-size:17px;font-weight:900;margin:1.2em 0 .4em}
